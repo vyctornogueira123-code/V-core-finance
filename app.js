@@ -63,7 +63,7 @@ $('btnInstall').onclick=async()=>{
  if(standalone)return msg('insMsg','O app já está aberto como aplicativo instalado.');
  if(dp){dp.prompt();const r=await dp.userChoice;dp=null;return msg('insMsg',r.outcome==='accepted'?'Instalação aceita. Aguarde o ícone aparecer.':'Instalação cancelada.')}
  if(ios)return msg('insMsg','No iPhone/iPad (Safari): toque em Compartilhar e depois em "Adicionar à Tela de Início".');
- msg('insMsg','Verificando (versão 7)…');const p=await diag();
+ msg('insMsg','Verificando (versão 8)…');const p=await diag();
  msg('insMsg',p.length?'Não dá para instalar ainda. Problemas encontrados: '+p.join('; ')+'.':'O site está pronto, mas o navegador não liberou a instalação agora. Abra direto no Chrome (não dentro de outro app) e use menu ⋮ > Instalar app. Se já instalou, o botão não aparece.')};
 /* Diagnóstico real dos requisitos de instalação PWA. */
 async function diag(){const p=[];if(!isSecureContext)p.push('o site não está em HTTPS');
