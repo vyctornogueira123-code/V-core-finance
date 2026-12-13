@@ -21,3 +21,4 @@ button.alt{background:transparent;border:1px solid var(--red);box-shadow:0 0 14p
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 ul{margin:0;padding-left:20px}li{margin:6px 0}#favs{list-style:none;padding:0}#favs li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #2a0f40;padding:6px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .logo{border-radius:12px;box-shadow:0 0 16px #b44bff88}
