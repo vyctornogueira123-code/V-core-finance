@@ -63,6 +63,14 @@ $('btnInstall').onclick=async()=>{
  if(standalone)return msg('insMsg','O app já está aberto como aplicativo instalado.');
  if(dp){dp.prompt();const r=await dp.userChoice;dp=null;return msg('insMsg',r.outcome==='accepted'?'Instalação aceita. Aguarde o ícone aparecer.':'Instalação cancelada.')}
  if(ios)return msg('insMsg','No iPhone/iPad (Safari): toque em Compartilhar e depois em "Adicionar à Tela de Início".');
- msg('insMsg','Instalação indisponível agora. Use o menu do navegador ("Instalar app" ou "Adicionar à tela inicial"). Requer HTTPS.')};
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+ msg('insMsg','Verificando…');const p=await diag();
+ msg('insMsg',p.length?'Não dá para instalar ainda. Problemas encontrados: '+p.join('; ')+'.':'O site está pronto, mas o navegador não liberou a instalação agora. Abra direto no Chrome (não dentro de outro app) e use menu ⋮ > Instalar app. Se já instalou, o botão não aparece.')};
+/* Diagnóstico real dos requisitos de instalação PWA. */
+async function diag(){const p=[];if(!isSecureContext)p.push('o site não está em HTTPS');
+ try{const r=await fetch('manifest.webmanifest',{cache:'no-store'});if(!r.ok)p.push('manifest.webmanifest não encontrado no servidor');
+  else{const m=await r.json();for(const i of m.icons||[]){try{const x=await fetch(new URL(i.src,r.url),{cache:'no-store'});if(!x.ok)p.push('ícone ausente: '+i.src)}catch{p.push('ícone ausente: '+i.src)}}}}
+ catch{p.push('não consegui ler o manifest')}
+ try{const g=await navigator.serviceWorker.getRegistration();if(!g)p.push('service-worker.js não foi registrado (arquivo ausente ou com erro)')}catch{p.push('service worker não suportado')}
+ return p}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('SW:',e)));
 load();if(st.inches)$('inches').value=st.inches;renderStyles();renderResult();renderFavs();
